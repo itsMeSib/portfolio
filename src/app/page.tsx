@@ -1,11 +1,10 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import {
   Smartphone,
-  Code,
   Layers,
   Send,
   ExternalLink,
@@ -17,25 +16,15 @@ import {
   Award,
   Cpu,
   ShieldCheck,
-  GitBranch,
-  Terminal,
   MapPin,
   Mail,
-  Server,
-  Wrench,
   Bot,
   Globe,
-  Code2
+  Code2,
+  Menu,
+  X,
+  Download
 } from "lucide-react";
-
-const cardVariants: Variants = {
-  hidden: { opacity: 1, y: 0 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const }
-  }
-};
 
 const heroVariants: Variants = {
   hidden: { opacity: 1, y: 0 },
@@ -47,6 +36,19 @@ const heroVariants: Variants = {
 };
 
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
   const skills = [
     {
       category: "Core Engineering",
@@ -78,11 +80,11 @@ export default function Home() {
       location: "United Kingdom",
       description: "Own end-to-end identity, authentication and card-linking capabilities for a 6M+ customer mobile banking platform. Leading high-impact modernization and developer experience initiatives.",
       highlights: [
-        "Architected and delivered login/registration journeys serving 6M+ customers",
-        "Spearheaded account model consolidation and complex authentication migration (passcode to password)",
-        "Drove early adoption of Swift Testing and decommissioned 15k+ lines of legacy Objective-C code",
-        "Key contributor to Keystone shared SDK with 675+ commits in 2026",
-        "Leveraged advanced AI-assisted development tools (Claude, Claude Code, Gemini, Windsurf) to accelerate feature delivery"
+        "Delivered login/registration journeys serving 6M+ customers; reduced login abandonment by improving auth flow reliability.",
+        "Led passcode-to-password auth migration for 6M+ customers with zero customer-facing incidents.",
+        "Adopted Swift Testing across the team; decommissioned 15k+ lines of legacy Objective-C, reducing binary size and crash rate.",
+        "Contributed 675+ commits to the Keystone shared iOS SDK in 2026, enabling feature reuse across the banking app.",
+        "Used AI-assisted tooling (Claude Code, Gemini, Windsurf) to accelerate feature delivery and reduce cycle time."
       ],
       tags: ["Swift", "SwiftUI", "UIKit", "Objective-C", "Swift Testing", "SDK Development", "CI/CD"]
     },
@@ -93,9 +95,9 @@ export default function Home() {
       location: "United Kingdom / Remote",
       description: "Engineered high-volume iOS experiences and mission-critical background services for captains operating across high-demand Middle East and regional markets.",
       highlights: [
-        "Developed core iOS features for the Captain app handling high concurrent transactions and live telemetry",
-        "Built in-app Help Center featuring integrated voice recording and playback capabilities",
-        "Optimized background refresh cycles and push notification management for zero-latency operational alerts"
+        "Built core iOS features for the Captain app handling high-concurrent transactions and real-time dispatch telemetry.",
+        "Shipped an in-app Help Center with voice recording/playback, reducing captain support tickets.",
+        "Optimised background refresh and APNs handling for zero-latency operational alerts to captains."
       ],
       tags: ["Swift", "UIKit", "Combine", "Background Services", "Push Notifications", "Audio Recording"]
     },
@@ -106,10 +108,10 @@ export default function Home() {
       location: "United Kingdom",
       description: "Led iOS development teams and spearheaded enterprise-grade mobile products across FMCG, healthcare, and consumer retail domains.",
       highlights: [
-        "Mentored and guided 15+ mobile engineers across iOS and cross-platform stacks",
-        "Architected the P&G Pampers Rewards loyalty platform scaling to hundreds of thousands of active parents",
-        "Delivered secure healthcare and telemedicine products including Nonsulin, Elaaj, and NYE Health",
-        "Built robust eCommerce and consumer apps with seamless payment integrations and offline sync"
+        "Mentored 15+ mobile engineers across iOS and React Native; conducted interviews and raised the hiring bar.",
+        "Delivered the P&G Pampers Rewards loyalty platform scaling to hundreds of thousands of active users.",
+        "Shipped secure healthcare/telemedicine apps (Nonsulin, Elaaj, NYE Health) on iOS.",
+        "Built eCommerce apps with payment integrations and offline sync."
       ],
       tags: ["iOS", "Swift", "React Native", "Leadership", "Healthcare", "eCommerce"]
     },
@@ -120,8 +122,8 @@ export default function Home() {
       location: "United Kingdom",
       description: "Designed and built custom native and hybrid mobile applications with bespoke UI components and cross-device plugins.",
       highlights: [
-        "Developed high-performance iOS and Android applications from scratch",
-        "Implemented custom native UI animations and Apache Cordova plugins for device hardware bridging"
+        "Built native iOS and Android applications from scratch with custom UI components.",
+        "Delivered custom animations and Apache Cordova plugins bridging web views to device hardware."
       ],
       tags: ["iOS", "Android", "Cordova", "Custom UI", "JavaScript"]
     }
@@ -179,8 +181,8 @@ export default function Home() {
     <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-cyan-500 selection:text-white">
       {/* Navigation */}
       <motion.nav
-        initial={{ y: -20 }}
-        animate={{ y: 0 }}
+        initial={!reducedMotion ? { y: -20 } : false}
+        animate={!reducedMotion ? { y: 0 } : {}}
         transition={{ duration: 0.6, ease: "easeOut" }}
         className="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800"
       >
@@ -191,6 +193,7 @@ export default function Home() {
             </div>
             <span className="font-semibold text-lg tracking-tight">SHAHZAIB I. BHATTI</span>
           </div>
+          {/* Desktop nav links */}
           <div className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400">
             <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
             <a href="#experience" className="hover:text-cyan-400 transition-colors">Experience</a>
@@ -198,14 +201,103 @@ export default function Home() {
             <a href="#projects" className="hover:text-cyan-400 transition-colors">Projects</a>
             <a href="#contact" className="hover:text-cyan-400 transition-colors">Contact</a>
           </div>
+
+          {/* Mobile menu toggle */}
+          <button
+            className="md:hidden p-2 text-slate-400 hover:text-cyan-400 rounded-lg hover:bg-slate-800"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle mobile menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+
           <a
             href="#contact"
-            className="px-4 py-2 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-sm transition-all shadow-lg shadow-cyan-600/20"
+            className="hidden md:inline-flex px-4 py-2 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium text-sm transition-all shadow-lg shadow-cyan-600/20"
           >
-            Let's Talk
+            Let&apos;s Talk
           </a>
         </div>
       </motion.nav>
+
+      {/* Mobile menu overlay */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0 }}
+            animate={reducedMotion ? {} : { opacity: 1 }}
+            exit={reducedMotion ? {} : { opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 z-[60] bg-slate-950/95 backdrop-blur-sm flex flex-col items-center justify-center gap-6 md:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          >
+            <motion.button
+              onClick={(e) => {
+                e.stopPropagation();
+                setMobileMenuOpen(false);
+              }}
+              className="absolute top-6 right-6 p-2 text-slate-400 hover:text-white"
+              aria-label="Close menu"
+            >
+              <X className="w-6 h-6" />
+            </motion.button>
+            <nav className="text-center space-y-4 flex flex-col items-center">
+              <a
+                href="#about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-medium text-slate-200 hover:text-cyan-400 transition-colors"
+              >
+                About
+              </a>
+              <a
+                href="#experience"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-medium text-slate-200 hover:text-cyan-400 transition-colors"
+              >
+                Experience
+              </a>
+              <a
+                href="#skills"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-medium text-slate-200 hover:text-cyan-400 transition-colors"
+              >
+                Skills
+              </a>
+              <a
+                href="#projects"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-medium text-slate-200 hover:text-cyan-400 transition-colors"
+              >
+                Projects
+              </a>
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-lg font-medium text-slate-200 hover:text-cyan-400 transition-colors"
+              >
+                Contact
+              </a>
+              <div className="pt-4 flex flex-col items-center gap-4">
+                <a
+                  href="#contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-6 py-2 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white font-medium transition-all"
+                >
+                  Let&apos;s Talk
+                </a>
+                <a
+                  href="/resume.pdf"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-6 py-2 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-medium transition-all"
+                >
+                  Download CV
+                </a>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Hero Section */}
       <motion.section
@@ -217,68 +309,60 @@ export default function Home() {
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-900/20 via-slate-950/0 to-slate-950/0 pointer-events-none" />
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="max-w-4xl">
+          <div className="max-w-3xl">
             <motion.div
               variants={heroVariants}
-              initial="hidden"
-              animate="visible"
-              className="flex flex-wrap items-center gap-3 mb-6"
+              initial={!reducedMotion ? "hidden" : false}
+              animate={!reducedMotion ? "visible" : {}}
+              className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6"
             >
-              <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Senior Software Engineer | iOS | Swift | Mobile Architecture</span>
-              </div>
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-slate-300 text-xs font-medium">
-                <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-                <span>United Kingdom</span>
-              </div>
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Senior Software Engineer — iOS & Mobile</span>
             </motion.div>
 
-            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-              SHAHZAIB I. BHATTI
+            <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+              Shahzaib I. Bhatti
             </h1>
             <p className="text-xl sm:text-2xl font-medium text-cyan-300 mb-6">
-              Senior Software Engineer & Mobile Architect
+              Senior iOS Engineer & Mobile Developer
             </p>
-            <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-3xl">
-              11+ years designing and delivering scalable mobile applications in Swift, SwiftUI, UIKit and Objective-C. Owns end-to-end identity, authentication and card-linking capabilities for a 6M+ customer mobile banking platform, with deep expertise across mobile architecture, SDK development, legacy modernisation, automated testing and CI/CD.
+            <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl">
+              I build production-grade native mobile apps that serve millions of users. Specialising in iOS, Swift, and SwiftUI at scale — owning identity, authentication, and card-linking for a 6M+ customer banking platform at Capital One, with deep expertise in legacy modernisation, Swift Testing, and SDK development.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 mb-8 text-sm text-slate-400">
-              <a href="mailto:shahzaib.si@gmail.com" className="flex items-center space-x-2 hover:text-cyan-400 transition-colors bg-slate-900/80 px-3.5 py-2 rounded-lg border border-slate-800">
-                <Mail className="w-4 h-4 text-cyan-400" />
-                <span>shahzaib.si@gmail.com</span>
-              </a>
-              <span className="text-slate-700">|</span>
-              <span className="flex items-center space-x-2 bg-slate-900/80 px-3.5 py-2 rounded-lg border border-slate-800 text-slate-300">
-                <span>+44 7940-198774</span>
-              </span>
-              <span className="text-slate-700">|</span>
-              <a href="https://linkedin.com/in/itsMeSIB" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-cyan-400 transition-colors bg-slate-900/80 px-3.5 py-2 rounded-lg border border-slate-800 text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-10 text-sm text-slate-400 border-t border-slate-800/60 pt-6">
+              <div className="flex items-center space-x-2">
+                <MapPin className="w-4 h-4 text-cyan-400" />
+                <span>United Kingdom</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <Briefcase className="w-4 h-4 text-cyan-400" />
+                <span>11+ Years Engineering</span>
+              </div>
+              <div className="flex items-center space-x-2">
                 <Globe className="w-4 h-4 text-cyan-400" />
-                <span>LinkedIn: itsMeSIB</span>
-              </a>
-              <span className="text-slate-700">|</span>
-              <a href="https://github.com/itsMeSIB" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 hover:text-cyan-400 transition-colors bg-slate-900/80 px-3.5 py-2 rounded-lg border border-slate-800 text-slate-300">
-                <Code2 className="w-4 h-4 text-cyan-400" />
-                <span>GitHub: itsMeSIB</span>
-              </a>
+                <span>6M+ Customers Served</span>
+              </div>
             </div>
+
+            <p className="text-lg text-slate-300 mb-8 leading-relaxed">
+              Open to Senior iOS / Mobile Engineer roles — remote or UK-based. Contract or permanent.
+            </p>
 
             <div className="flex flex-wrap gap-4">
               <a
                 href="#projects"
-                className="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold flex items-center space-x-2 transition-all shadow-xl shadow-cyan-600/25"
+                className="px-6 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold flex items-center space-x-2 transition-all shadow-xl shadow-cyan-600/25"
               >
                 <span>View Featured Work</span>
                 <ChevronRight className="w-4 h-4" />
               </a>
               <a
-                href="#experience"
-                className="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-semibold flex items-center space-x-2 transition-all"
+                href="mailto:shahzaib.si@gmail.com"
+                className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-semibold flex items-center space-x-2 transition-all"
               >
-                <Briefcase className="w-4 h-4 text-cyan-400" />
-                <span>Career History</span>
+                <Mail className="w-4 h-4 text-cyan-400" />
+                <span>Get in Touch</span>
               </a>
             </div>
           </div>
@@ -454,9 +538,12 @@ export default function Home() {
         className="py-20 bg-slate-900/40 border-t border-slate-900"
       >
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-white mb-4">Let's Build Something Exceptional</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-white mb-4">Let&apos;s Build Something Exceptional</h2>
           <p className="text-slate-400 mb-8 max-w-xl mx-auto">
             Whether you need a senior mobile engineer, an architect for your next app, or just want to connect—my inbox is always open.
+          </p>
+          <p className="text-lg text-slate-300 mb-8 max-w-xl mx-auto leading-relaxed">
+            Availability: Open to Senior iOS / Mobile Engineer roles — remote or UK-based. Contract or permanent.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-12">
             <a
@@ -483,6 +570,13 @@ export default function Home() {
             >
               <Globe className="w-4 h-4 text-cyan-400" />
               <span>LinkedIn (itsMeSIB)</span>
+            </a>
+            <a
+              href="/resume.pdf"
+              className="px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-semibold flex items-center space-x-2 transition-all shadow-lg shadow-cyan-600/25"
+            >
+              <Download className="w-4 h-4" />
+              <span>Download CV</span>
             </a>
           </div>
           <p className="text-xs text-slate-600">

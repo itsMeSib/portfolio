@@ -13,18 +13,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shahzaib Iqbal Bhatti — Senior iOS & Mobile Architect Portfolio",
-  description: "Senior Software Engineer specializing in high-scale iOS and cross-platform mobile architecture.",
+  title: "Shahzaib Iqbal Bhatti — Senior iOS Engineer | Swift | SwiftUI | United Kingdom",
+  description: "Senior Software Engineer specialising in iOS, Swift, and SwiftUI. 11+ years shipping production mobile apps at Capital One (6M+ customers), Careem, and P&G. Expert in Swift Testing, legacy modernisation, and SDK development. Open to Senior roles in the UK or remote.",
+  openGraph: {
+    title: "Shahzaib Iqbal Bhatti — Senior iOS Engineer | Swift | Mobile",
+    description: "Senior Software Engineer based in the United Kingdom. Shipping production iOS apps in Swift and SwiftUI at Capital One (6M+ customers), Careem, and P&G. Open to Senior iOS / Mobile Engineer roles.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body suppressHydrationWarning className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
 }
