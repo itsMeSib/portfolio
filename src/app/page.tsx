@@ -324,10 +324,10 @@ export default function Home() {
               Shahzaib I. Bhatti
             </h1>
             <p className="text-xl sm:text-2xl font-medium text-cyan-300 mb-6">
-              Senior iOS Engineer & Mobile Developer
+              Senior Software Engineer
             </p>
-            <p className="text-lg text-slate-300 mb-8 leading-relaxed max-w-2xl">
-              I build production-grade native mobile apps that serve millions of users. Specialising in iOS, Swift, and SwiftUI at scale — owning identity, authentication, and card-linking for a 6M+ customer banking platform at Capital One, with deep expertise in legacy modernisation, Swift Testing, and SDK development.
+            <p className="text-lg text-slate-300 mb-6 leading-relaxed max-w-2xl">
+              I design and deliver production-grade native mobile apps at scale. Specialising in iOS, Swift, SwiftUI, and UIKit — with deep expertise in legacy modernisation, automated testing, SDK development, and high-performance mobile architecture. Open to Senior iOS / Mobile Engineer roles — remote or UK-based, contract or permanent.
             </p>
 
             <div className="flex flex-wrap items-center justify-between gap-4 mb-10 text-sm text-slate-400 border-t border-slate-800/60 pt-6">
