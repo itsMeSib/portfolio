@@ -17,3 +17,11 @@ This is a modern, responsive mobile developer portfolio website built for **SIB*
 - **Animations**: `framer-motion` (installed for UI transitions)
 - **Primary Layout/Entrypoint**: `src/app/page.tsx`
   - Features sections: Hero, Technical Skills (iOS, Android, Cross-Platform, Backend), Selected Featured Apps, and Contact/Footer.
+
+## Publication Rule (Mandatory)
+All future changes must follow this workflow:
+
+1. **Never commit or push directly to `main`.** All work must happen on a separate feature branch.
+2. **Always create a Pull Request** before merging anything into `main`.
+3. **The user (Shahzaib Iqbal Bhatti) is the final publisher.** Claude Code must never merge a PR or push to `main` without the user's explicit go-ahead.
+4. Claude Code may commit locally to a feature branch and push that branch for review, but the final merge/publish to `main` is the user's decision only.
