@@ -68,7 +68,7 @@ export default function Home() {
     {
       category: "Platform & AI Tools",
       icon: <Bot className="w-6 h-6" />,
-      items: ["Keystone Shared SDK", "Background Services & Push", "Claude & Claude Code", "Gemini & Windsurf", "Agile Leadership & Mentorship"]
+      items: ["Shared SDK Development", "Background Services & Push", "Claude & Claude Code", "Gemini & Windsurf", "Agile Leadership & Mentorship"]
     }
   ];
 
@@ -78,26 +78,25 @@ export default function Home() {
       role: "Senior Software Engineer",
       period: "Aug 2023 – Present",
       location: "United Kingdom",
-      description: "Own end-to-end identity, authentication and card-linking capabilities for a 6M+ customer mobile banking platform. Leading high-impact modernization and developer experience initiatives.",
+      description: "Owned end-to-end identity and authentication systems serving millions of users at scale. Leading high-impact modernization and developer experience initiatives.",
       highlights: [
-        "Delivered login/registration journeys serving 6M+ customers; reduced login abandonment by improving auth flow reliability.",
-        "Led passcode-to-password auth migration for 6M+ customers with zero customer-facing incidents.",
-        "Adopted Swift Testing across the team; decommissioned 15k+ lines of legacy Objective-C, reducing binary size and crash rate.",
-        "Contributed 675+ commits to the Keystone shared iOS SDK in 2026, enabling feature reuse across the banking app.",
+        "Led authentication and identity systems serving millions of users with zero customer-facing incidents.",
+        "Adopted Swift Testing across the team; decommissioned legacy Objective-C, reducing binary size and crash rate.",
+        "Contributed 675+ commits to a shared iOS SDK, enabling feature reuse across multiple consumer apps.",
         "Used AI-assisted tooling (Claude Code, Gemini, Windsurf) to accelerate feature delivery and reduce cycle time."
       ],
-      tags: ["Swift", "SwiftUI", "UIKit", "Objective-C", "Swift Testing", "SDK Development", "CI/CD"]
+      tags: ["Swift", "SwiftUI", "UIKit", "Objective-C", "Swift Testing", "Shared SDK", "CI/CD"]
     },
     {
       company: "Careem (Uber Subsidiary)",
       role: "Senior Software Engineer",
       period: "May 2022 – May 2023",
       location: "United Kingdom / Remote",
-      description: "Engineered high-volume iOS experiences and mission-critical background services for captains operating across high-demand Middle East and regional markets.",
+      description: "Engineered high-volume iOS experiences and mission-critical background services for thousands of drivers operating across regional markets.",
       highlights: [
-        "Built core iOS features for the Captain app handling high-concurrent transactions and real-time dispatch telemetry.",
-        "Shipped an in-app Help Center with voice recording/playback, reducing captain support tickets.",
-        "Optimised background refresh and APNs handling for zero-latency operational alerts to captains."
+        "Built core iOS features handling high-concurrent transactions and real-time dispatch telemetry.",
+        "Shipped an in-app Help Center with voice recording, reducing driver support tickets.",
+        "Optimised background refresh and push notification handling for zero-latency operational alerts to drivers."
       ],
       tags: ["Swift", "UIKit", "Combine", "Background Services", "Push Notifications", "Audio Recording"]
     },
@@ -106,14 +105,14 @@ export default function Home() {
       role: "Lead Applications Engineer",
       period: "May 2016 – May 2022",
       location: "United Kingdom",
-      description: "Led iOS development teams and spearheaded enterprise-grade mobile products across FMCG, healthcare, and consumer retail domains.",
+      description: "Led iOS development teams and delivered enterprise-grade mobile products across consumer goods, healthcare, and retail domains.",
       highlights: [
         "Mentored 15+ mobile engineers across iOS and React Native; conducted interviews and raised the hiring bar.",
-        "Delivered the P&G Pampers Rewards loyalty platform scaling to hundreds of thousands of active users.",
-        "Shipped secure healthcare/telemedicine apps (Nonsulin, Elaaj, NYE Health) on iOS.",
+        "Delivered a loyalty and rewards platform scaling to hundreds of thousands of active users.",
+        "Shipped secure healthcare apps on iOS.",
         "Built eCommerce apps with payment integrations and offline sync."
       ],
-      tags: ["iOS", "Swift", "React Native", "Leadership", "Healthcare", "eCommerce"]
+      tags: ["iOS", "Swift", "React Native", "Leadership", "Consumer Goods", "eCommerce"]
     },
     {
       company: "Aplos Innovations",
@@ -123,7 +122,7 @@ export default function Home() {
       description: "Designed and built custom native and hybrid mobile applications with bespoke UI components and cross-device plugins.",
       highlights: [
         "Built native iOS and Android applications from scratch with custom UI components.",
-        "Delivered custom animations and Apache Cordova plugins bridging web views to device hardware."
+        "Delivered custom animations and Cordova plugins bridging web views to device hardware."
       ],
       tags: ["iOS", "Android", "Cordova", "Custom UI", "JavaScript"]
     }
@@ -131,28 +130,28 @@ export default function Home() {
 
   const projects = [
     {
-      title: "Capital One Mobile Banking Platform",
+      title: "Mobile Banking Platform",
       platform: "iOS (Swift / UIKit / SwiftUI)",
       company: "Capital One (Europe)",
-      description: "Mission-critical banking application serving 6M+ customers across Europe. Owns core authentication, registration, card-linking flows, and the Keystone shared SDK infrastructure.",
-      tags: ["Swift", "SwiftUI", "Objective-C", "Swift Testing", "Keystone SDK", "Security"],
+      description: "Mission-critical banking application serving millions of users across Europe. Owns core authentication and identity flows, plus shared SDK infrastructure.",
+      tags: ["Swift", "SwiftUI", "Objective-C", "Swift Testing", "Shared SDK", "Security"],
       metrics: "6M+ Active Customers • 675+ SDK Commits • 15k+ Lines Legacy Code Modernised"
     },
     {
-      title: "Careem Captain App",
+      title: "Ride-Hailing Driver App",
       platform: "iOS (Swift / Combine / UIKit)",
       company: "Careem (An Uber Subsidiary)",
-      description: "High-volume operational app for regional captains. Features real-time dispatch telemetry, resilient background refresh, and an integrated in-app Help Center with voice recording.",
-      tags: ["Swift", "Combine", "Background Refresh", "Voice Recording", "APNs"],
+      description: "High-volume operational app for regional drivers. Features real-time dispatch telemetry, resilient background refresh, and an integrated in-app Help Center with voice recording.",
+      tags: ["Swift", "Combine", "Background Refresh", "Voice Recording", "Push Notifications"],
       metrics: "High-Volume Ride-Hailing • Zero-Latency Alerts • Real-Time Telemetry"
     },
     {
-      title: "P&G Pampers Rewards Platform",
+      title: "Enterprise Loyalty & Rewards Platform",
       platform: "iOS & Android (Enterprise Mobile)",
       company: "Next Generation Innovations",
-      description: "Large-scale loyalty and rewards platform for Procter & Gamble (P&G Pampers). Enabled millions of parents to scan codes, earn rewards, and redeem perks securely.",
+      description: "Large-scale loyalty and rewards platform for enterprise consumer goods. Enabled millions of users to scan codes, earn rewards, and redeem perks securely.",
       tags: ["Mobile Architecture", "REST APIs", "Analytics", "Security", "Push Notifications"],
-      metrics: "Enterprise Scale • Hundreds of Thousands of Active Parents"
+      metrics: "Enterprise Scale • Hundreds of Thousands of Active Users"
     }
   ];
 
