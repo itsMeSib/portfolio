@@ -25,3 +25,7 @@ All future changes must follow this workflow:
 2. **Always create a Pull Request** before merging anything into `main`.
 3. **The user (Shahzaib Iqbal Bhatti) is the final publisher.** Claude Code must never merge a PR or push to `main` without the user's explicit go-ahead.
 4. Claude Code may commit locally to a feature branch and push that branch for review, but the final merge/publish to `main` is the user's decision only.
+
+## Pipeline & Agent Rules
+- **Pause on Uncertainty**: If any agent (Planner, Coder, Tester, etc.) in a feature pipeline has open questions, requires clarification, or needs input from the user to proceed, they must stop the flow immediately, surface the questions to the user, and wait for a response before continuing to the next stage.
+- **Validation**: Agents must verify that the output of the previous stage is complete and confirmed before starting their own task.
